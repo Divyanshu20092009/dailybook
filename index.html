@@ -13,8 +13,8 @@
         <strong class="brand"><img src="assets/icons/logo.png" alt="" width="22" height="22">DAYBOOK</strong>
         <nav aria-label="Journal sections">
     <ul>
-        <li class="active" aria-current="page"><img src="assets/icons/today.png" alt="" width="20" height="20">Today</li>
-        <li><img src="assets/icons/calendar.png" alt="" width="20" height="20">Calendar</li>
+        <li class="nav-item active" aria-current="page"><button class="today" type="button"><img src="assets/icons/today.png" alt="" width="20" height="20">Today</button></li>
+        <li class="nav-item"><button class="calendar-button" type="button"><img src="assets/icons/calendar.png" alt="" width="20" height="20">Calendar</button></li>
         <li><img src="assets/icons/entries.png" alt="" width="20" height="20">Entries</li>
         <li><img src="assets/icons/stats.png" alt="" width="20" height="20">Stats</li>
         <li><img src="assets/icons/backups.png" alt="" width="20" height="20">Backups</li>
@@ -40,6 +40,14 @@
                 <button class="save" type="button">SAVE</button>
              </p>
         </section>
+        <section class="calendar" aria-label="calendar" hidden>
+            <div class="date">Calendar</div>
+            <h1 class="month"></h1>
+            <div class="weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+            <div class="days"></div>
+            <p class="Calendar-note"></p>
+        </section>
+
     </main>
     <script src="script.js"></script>
 </body>

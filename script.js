@@ -1,6 +1,6 @@
 const today = new Date();
-const dateKey = today.getFullYear() + '_' +  
-  String(today.getMonth() + 1).padStart(2, '0') + '_' +
+const dateKey = today.getFullYear() + '-' +  
+  String(today.getMonth() + 1).padStart(2, '0') + '-' +
   String(today.getDate()).padStart(2, '0');
 
 const date = document.querySelector('.date');
@@ -120,7 +120,7 @@ function updateDates(entries) {
 title.addEventListener('input', scheduleSave);
 writing.addEventListener('input', () => {
   updateWordCount();
-  saveStatus.textContent = 'unsaved changes';
+  scheduleSave();
 });
 saveButton.addEventListener('click', saveEntry);
 
