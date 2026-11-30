@@ -1,54 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="color-scheme" content="dark">
-    <meta name="description" content="DAYBOOK, your personal daily journaling space.">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>DAYBOOK</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="DAYBOOK, your personal daily journaling space.">
+  <title>DAYBOOK</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <aside class="sidebar">
-        <strong class="brand"><img src="assets/icons/logo.png" alt="" width="22" height="22">DAYBOOK</strong>
-        <nav aria-label="Journal sections">
-    <ul>
+  <aside class="sidebar">
+    <strong class="brand"><img src="assets/icons/logo.png" alt="" width="22" height="22">DAYBOOK</strong>
+    <nav aria-label="Journal sections">
+      <ul>
         <li class="nav-item active" aria-current="page"><button class="today" type="button"><img src="assets/icons/today.png" alt="" width="20" height="20">Today</button></li>
         <li class="nav-item"><button class="calendar-button" type="button"><img src="assets/icons/calendar.png" alt="" width="20" height="20">Calendar</button></li>
         <li><img src="assets/icons/entries.png" alt="" width="20" height="20">Entries</li>
         <li><img src="assets/icons/stats.png" alt="" width="20" height="20">Stats</li>
         <li><img src="assets/icons/backups.png" alt="" width="20" height="20">Backups</li>
         <li><img src="assets/icons/settings.png" alt="" width="20" height="20">Settings</li>
-    </ul>
-</nav>
-        
-    </aside>
-    <main>
-        <header>
-            <div class="date-row">
-                <div class="date"></div>
-                <select class="dates" aria-label="Choose journal date"></select>
-            </div>
-            <h1>Today's journal</h1>
-        </header>
-        <section class="entry" aria-label="Journal editor">
-            <input class="title" type="text" aria-label="Journal title" placeholder="Give your day a title...">
-            <textarea class="writing" aria-label="Journal body" placeholder="Start Writing about your day...."></textarea>
-            <p class="status">
-                <span class="word-count">0 words</span>
-                <span class="save-status" aria-live="polite">Not saved yet </span>
-                <button class="save" type="button">SAVE</button>
-             </p>
-        </section>
-        <section class="calendar" aria-label="calendar" hidden>
-            <div class="date">Calendar</div>
-            <h1 class="month"></h1>
-            <div class="weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
-            <div class="days"></div>
-            <p class="Calendar-note"></p>
-        </section>
-
-    </main>
-    <script src="script.js"></script>
+      </ul>
+    </nav>
+  </aside>
+  <main>
+    <header>
+      <div class="date-row">
+        <div class="date"></div>
+        <select class="dates" aria-label="Choose journal date"></select>
+      </div>
+      <h1>Today's Journal</h1>
+    </header>
+    <section class="entry" aria-label="Journal editor">
+      <input class="title" type="text" aria-label="Journal title" placeholder="Give your day a title...">
+      <textarea class="writing" aria-label="Journal body" placeholder="Start writing about your day..."></textarea>
+      <p class="status">
+        <span class="word-count">0 words</span>
+        <span class="save-status" aria-live="polite">Not saved yet</span>
+        <button class="save" type="button">Save</button>
+      </p>
+    </section>
+    <section class="calendar" aria-label="Calendar" hidden>
+      <div class="date">Calendar</div>
+      <h1 class="month"></h1>
+      <div class="weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+      <div class="days"></div>
+      <p class="calendar-note"></p>
+    </section>
+  </main>
+  <script src="script.js"></script>
 </body>
 </html>

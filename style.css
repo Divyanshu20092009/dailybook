@@ -1,219 +1,185 @@
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
-
 body {
-    margin: 0;
-    min-height: 100vh;
-    display: grid; 
-    grid-template-columns: 240px 1fr;
-    background: #171b1a;
-    color: #e7ece0;
-    font: 16px/1.6 system-ui, sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 224px 1fr;
+  background: #171b1a;
+  color: #e7ece9;
+  font: 16px/1.6 system-ui, sans-serif;
 }
-
 .sidebar {
-    padding: 32px 16px;
-    background: #1e2321;
-    border-right: 1px solid #303734;
+  padding: 32px 16px;
+  background: #1e2321;
+  border-right: 1px solid #303734;
 }
-
 .brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 0 16px;
-    margin-bottom: 48px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 16px;
+  margin-bottom: 48px;
 }
-
+.sidebar img {
+  filter: invert(1);
+  opacity: 0.65;
+}
 ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
-
 li, .sidebar button {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 16px;
-    border-radius: 6px;
-    color: #a2aca6;
-    font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  color: #a2aca6;
+  font-size: 0.875rem;
 }
 .nav-item {
-    padding: 0;
+  padding: 0;
 }
-
 .sidebar button {
-    width: 100%;
-    border: 0;
-    background: transparent; 
-    color: inherit;
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
-
 .active {
-    background: #2a3b33;
-    color:#bce0cb;
+  background: #2a3b33;
+  color: #bce0cb;
 }
-
-.sidebar img {
-    filter: invert(1);
-    opacity: 0.65;
-}
-
 main {
-    width: 100%;
-    max-width: 1008px;
-    min-width: 0;
-    margin: 0 auto;
-    padding: 64px;
-    display: flex;
-    flex-direction: column;
+  width: 100%;
+  max-width: 1008px;
+  min-width: 0;
+  margin: 0 auto;
+  padding: 64px;
+  display: flex;
+  flex-direction: column;
 }
-
 .date-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
 }
-
-
 .date, .weekdays, .calendar-note {
-    color: #a2aca6;
-    font-size: 0.875rem;
+  color: #a2aca6;
+  font-size: 0.875rem;
 }
-
 .dates {
-    max-width: 100%;
-    padding: 4px 12px;
-    border: 1px solid #303734;
-    border-radius: 6px;
-    background: #1e2321;
-    color: #a2aca6;
-    font: inherit;
-    font-size: large;
+  max-width: 100%;
+  padding: 4px 12px;
+  border: 1px solid #303734;
+  border-radius: 6px;
+  background: #1e2321;
+  color: #a2aca6;
+  font: inherit;
+  font-size: 0.875rem;
 }
-
 h1 {
-    margin: 12px 0 48px;
-    font: 400 2.75rem/1.2 Georgia, serif;
+  margin: 12px 0 48px;
+  font: 400 2.75rem/1.2 Georgia, serif;
 }
-
 .entry {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
-
 .title, .writing {
-    width: 100%;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: inherit;
-    font: inherit;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
 }
-
 .title {
-    margin: 0;
-    padding-bottom: 24px;
-    border-bottom: 1px solid #303734;
-    font-size: 1.3rem;
+  margin: 0;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #303734;
+  font-size: 1.375rem;
 }
-
 .writing {
-    flex: 1;
-    min-height: 320px;
-    margin: 32px 0 16px;
-    resize: vertical;
+  flex: 1;
+  min-height: 320px;
+  margin: 32px 0 16px;
+  resize: vertical;
 }
-
 .title::placeholder, .writing::placeholder {
-    color: #a2aca6;
-    opacity: 1;
+  color: #a2aca6;
+  opacity: 1;
 }
-
 .title:focus, .writing:focus, .save:focus-visible, .dates:focus-visible, .sidebar button:focus-visible {
-    outline: 1px solid #bce0cb;
-    outline-offset: 6px;
+  outline: 1px solid #bce0cb;
+  outline-offset: 6px;
 }
-
 .status {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 16px;
-    margin: 0;
-    color: #a2aca6;
-    font-size: 0.87rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0;
+  color: #a2aca6;
+  font-size: 0.875rem;
 }
-
 .save-status {
-    margin-left: auto;
+  margin-left: auto;
 }
-
 .save {
-    padding:  8px 16px;
-    border: 1px solid #303734;
-    border-radius: 8px;
-    background: transparent;
-    color: #bce0cb;
-    font: inherit;
-    cursor: pointer;
+  padding: 8px 16px;
+  border: 1px solid #303734;
+  border-radius: 6px;
+  background: transparent;
+  color: #bce0cb;
+  font: inherit;
+  cursor: pointer;
 }
-
 .save:hover {
-    background: #2a3b33;
+  background: #2a3b33;
 }
-
 .weekdays, .days {
-    display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 8px;
-    text-align: center;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  text-align: center;
 }
-
 .weekdays {
-    margin-bottom: 10px;
+  margin-bottom: 16px;
 }
-
 .days span {
-    padding: 14px 0;
-    border-radius: 4px;
+  padding: 16px 0;
+  border-radius: 6px;
 }
-
 .days .saved {
-    background: #2a3b33;
-    color: #bce0cb;
+  background: #2a3b33;
+  color: #bce0cb;
 }
-
 .days .today-date {
-    outline: 1px solid #bce0cb;
-    outline-offset: -1px;
+  outline: 1px solid #bce0cb;
+  outline-offset: -1px;
 }
-
 [hidden] {
-    display: none;
+  display: none;
 }
-
-
-
-@media ( max-width: 640px ) {
-    body {
-        grid-template-columns: 1fr;
-    }
-    ul {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-    }
-    main {
-        padding: 32px 24px;
-    }
+@media (max-width: 640px) {
+  body {
+    grid-template-columns: 1fr;
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  main {
+    padding: 32px 24px;
+  }
 }
