@@ -14,16 +14,23 @@ const calendar = document.querySelector('.calendar');
 const monthHeading = document.querySelector('.month');
 const days = document.querySelector('.days');
 const calendarNote = document.querySelector('.calendar-note');
+const previousButton = document.querySelector('.previous');
+const nextButton = document.querySelector('.next');
 
 const today = new Date();
-const dateKey = today.getFullYear() + '-' +
-  String(today.getMonth() + 1).padStart(2, '0') + '-' +
-  String(today.getDate()).padStart(2, '0');
+const dateKey = getDateKey(today);
+let calendarMonth = new Date(today.getFullYear(), today.getMonth(), 1);
 let selectedDate = dateKey;
 let changed = false;
 let saveTimer;
 dateSelect.add(new Option('Today', dateKey));
 date.textContent = today.toLocaleDateString('en-US', {dateStyle: 'full'});
+
+function getDateKey(date) {
+  return date.getFullYear() + '-' +
+  String(date.getMonth() + 1).padStart(2, '0') + '-' +
+  String(date.getDate()).padStart(2, '0');
+}
 
 function readEntries() {
   const data = localStorage.getItem('daybook-entries');
@@ -90,7 +97,9 @@ function saveEntry() {
 
 function updateDates(entries) {
   dateSelect.replaceChildren(new Option('Today', dateKey));
-  for (const key of Object.keys(entries).sort().reverse()) {
+  const dates = Object.keys(entries);
+  if (selectedDate !== dateKey && !entries[selectedDate]) dates.push(selectedDate);
+  for (const key of dates.sort().reverse()) {
     if (key !== dateKey) {
       const label = new Date(key + 'T00:00:00').toLocaleDateString('en-US', {dateStyle: 'long'});
       dateSelect.add(new Option(label, key));
@@ -129,28 +138,39 @@ function showCalendar() {
   clearTimeout(saveTimer);
   if (changed && !saveEntry()) return;
   showView(true);
-  monthHeading.textContent = today.toLocaleDateString('en-US', {month: 'long', year: 'numeric'});
+   renderCalendar();
+}
+function renderCalendar() { 
+  monthHeading.textContent = calendarMonth.toLocaleDateString('en-US', {month: 'long', year: 'numeric'});
   days.replaceChildren();
   try {
     const entries = readEntries();
-    const year = today.getFullYear();
-    const month = today.getMonth();
+    const year = calendarMonth.getFullYear();
+    const month = calendarMonth.getMonth();
     const first = new Date(year, month, 1).getDay();
     const count = new Date(year, month + 1, 0).getDate();
     for (let index = 0; index < first + count; index++) {
-      const cell = document.createElement('span');
+      const cell = document.createElement(index < first ? 'span' : 'button');
       if (index >= first) {
         const day = index - first + 1;
-        const key = dateKey.slice(0, 8) + String(day).padStart(2, '0');
+        const dayDate = new Date(year, month, day);
+        const key = getDateKey(dayDate);
+        const label = dayDate.toLocaleDateString('en-US', {dateStyle: 'long'});
+        cell.type = 'button'
+        cell.setAttribute('aria-label', label + (entries[key] ? ', saved entry' : ''));
         cell.textContent = day;
         cell.classList.toggle('saved', Boolean(entries[key]));
         cell.classList.toggle('today-date', key === dateKey);
         if (key === dateKey) cell.setAttribute('aria-current', 'date');
+        cell.addEventListener('click', () => {
+          if (!changeDate(key)) calendarNote.textContent = saveStatus.textContent;
+        });
       }
       days.append(cell);
     }
     calendarNote.textContent = 'Mint marks a saved entry. A border marks today.';
-  } catch {
+  } catch(error) {
+    console.error(error);
     calendarNote.textContent = 'Saved dates unavailable';
   }
 }
@@ -166,4 +186,12 @@ todayItem.firstElementChild.addEventListener('click', () => {
   if (!changeDate(dateKey)) showView(false);
 });
 calendarItem.firstElementChild.addEventListener('click', showCalendar);
+previousButton.addEventListener('click', () => {
+  calendarMonth.setMonth(calendarMonth.getMonth() - 1);
+  renderCalendar();
+});
+nextButton.addEventListener('click', () => {
+  calendarMonth.setMonth(calendarMonth.getMonth() + 1);
+  renderCalendar();
+});
 loadEntry();

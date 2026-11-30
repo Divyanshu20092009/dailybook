@@ -119,7 +119,7 @@ h1 {
   color: #a2aca6;
   opacity: 1;
 }
-.title:focus, .writing:focus, .save:focus-visible, .dates:focus-visible, .sidebar button:focus-visible {
+.title:focus, .writing:focus, .save:focus-visible, .dates:focus-visible, .sidebar button:focus-visible, .calendar button:focus-visible {
   outline: 1px solid #bce0cb;
   outline-offset: 6px;
 }
@@ -147,6 +147,38 @@ h1 {
 .save:hover {
   background: #2a3b33;
 }
+
+.month-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    margin: 12 0 48px;
+}
+
+.month {
+  margin: 0;
+  text-align: center;
+}
+
+.calendar button {
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.month-row button {
+  padding: 8px 12px;
+  border: 1px solid #303734;
+}
+
+.calendar button:hover {
+  background: #2a3b33;
+}
+
 .weekdays, .days {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -156,7 +188,7 @@ h1 {
 .weekdays {
   margin-bottom: 16px;
 }
-.days span {
+.days > * {
   padding: 16px 0;
   border-radius: 6px;
 }
@@ -181,5 +213,8 @@ h1 {
   }
   main {
     padding: 32px 24px;
+  }
+  .month {
+    font-size: 1.3rem;
   }
 }
