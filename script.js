@@ -1,15 +1,5 @@
-const today = new Date();
-const dateKey = today.getFullYear() + '-' +  
-  String(today.getMonth() + 1).padStart(2, '0') + '-' +
-  String(today.getDate()).padStart(2, '0');
-
 const date = document.querySelector('.date');
-date.textContent = today.toLocalDateString('en-US', {
-    weekday: 'long',
-    month: 'long',
-    day: 'numeric',
-    year: 'numeric'
-});
+
 
 const writing = document.querySelector('.writing');
 const wordCount = document.querySelector('.word-count');
@@ -20,10 +10,23 @@ const saveButton = document.querySelector('.save');
 const dateSelect = document.querySelector('.dates');
 const heading = document.querySelector('h1');
 const todayItem = document.querySelector('nav li');
+const calendarItem = document.querySelector('.calendar-button').parentElement;
+const header = document.querySelector('header');
+const entry = document.querySelector('.entry');
+const calendar = document.querySelector('.calendar');
+const monthHeading = document.querySelector('.month');
+const days = document.querySelector('.days');
+const calendarNote = document.querySelector('.calendar-note');
+
+const today = new Date();
+const dateKey = today.getFullYear() + '-' +
+    String(today.getMonth() + ).padStart(2, '0') + '-'
+    String(today.getDate()).padStart(2, '0');
 let selectedDate = dateKey;
 let changed = false;
 let saveTimer;
-dateSelect.add(new Option('Today', dateKey));
+dateSelect.add(new Option('Today', dateKey))
+date.textContent = today.toLocaleDateString('en-US', {dateStyle: 'full'});
 
 
 function readEntries() {
@@ -43,32 +46,27 @@ function readEntries() {
 function loadEntry(key = selectedDate) {
   try {
     const entries = readEntries();
-    const entry = entries[Key];
+    const entry = entries[key];
       title.value = entry ? entry.title : '';
       writing.value = entry ? entry.body : '';
       selectedDate = key;
-      charged = false;
+      changed = false;
       updateWordCount();
-      date.textContent = new Date(key + 'T00:00:00').toLocaleDateString('EN-us', {
-        weekday: 'long',
-        month: 'long',
-        day: 'numeric',
-        year: 'numeric'
-      }); 
-
-      heading.textContent = key === dateKey ? "Today's Journal" : 'Journal Entry';
-      todayItem.classList.toggle('active', key === dateKey);
-      if (key === dateKey) {
-        todayItem.setAttribute('aria-current', 'page');
-      } else {
-        todayItem.removeAttribute('aria-current');
-      }
-      saveStatus.textContent = entry ? 'saved locally' : 'not saved yet';
+      showDate();
+      saveStatus.textContent = entry ? 'Saved locally' : 'Not saved yet';
       updateDates(entries);
-    } catch {
-      dateSelect.value = selectedDate;
-      saveStatus.textContent = 'saved data unavailable';
-    }
+      return true;
+  }   catch {
+    dateSelect.value = selectedDate;
+    saveStatus.textContent = 'Saved data unavailable'
+    return false;
+  }
+}
+
+function showDate() {
+  date.textContent = new Date(selectedDate + 'T00:00:00').toLocaleDateString('en-US', {dateStyle: 'full'});
+  heading.textContent = selectedDate === dateKey ? " Today's Journal " : " Journal Entry";
+  showView(false);
 }
 
 
