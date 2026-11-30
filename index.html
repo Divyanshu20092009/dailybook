@@ -15,7 +15,7 @@
       <ul>
         <li class="nav-item active" aria-current="page"><button class="today" type="button"><img src="assets/icons/today.png" alt="" width="20" height="20">Today</button></li>
         <li class="nav-item"><button class="calendar-button" type="button"><img src="assets/icons/calendar.png" alt="" width="20" height="20">Calendar</button></li>
-        <li><img src="assets/icons/entries.png" alt="" width="20" height="20">Entries</li>
+        <li class="nav-item"><button class="entries-button" type="button"><img src="assets/icons/entries.png" alt="" width="20" height="20">Entries</button></li>
         <li><img src="assets/icons/stats.png" alt="" width="20" height="20">Stats</li>
         <li><img src="assets/icons/backups.png" alt="" width="20" height="20">Backups</li>
         <li><img src="assets/icons/settings.png" alt="" width="20" height="20">Settings</li>
@@ -42,13 +42,19 @@
     <section class="calendar" aria-label="Calendar" hidden>
       <div class="date">Calendar</div>
       <div class="month-row">
-        <button class="previous" type="button" aria-label="Next month">‹</button>
+        <button class="previous" type="button" aria-label="previous month">‹</button>
         <h1 class="month"></h1>
         <button class="next" type="button" aria-label="Next month">›</button>
       </div>
       <div class="weekdays"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
       <div class="days"></div>
       <p class="calendar-note"></p>
+    </section>
+    <section class="entries-view" aria-label="All Entries" hidden>
+      <h1>All Entries</h1>
+      <input class="search" type="search" aria-label="Search journals" placeholder="Search your journals...">
+      <div class="entry-list"></div>
+      <p class="entry-note" aria-live="polite"></p>
     </section>
   </main>
   <script src="script.js"></script>

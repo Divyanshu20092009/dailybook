@@ -72,7 +72,7 @@ main {
   flex-wrap: wrap;
   gap: 16px;
 }
-.date, .weekdays, .calendar-note {
+.date, .weekdays, .calendar-note, .entry-date, .entry-preview, .entry-note {
   color: #a2aca6;
   font-size: 0.875rem;
 }
@@ -115,11 +115,11 @@ h1 {
   margin: 32px 0 16px;
   resize: vertical;
 }
-.title::placeholder, .writing::placeholder {
+.title::placeholder, .writing::placeholder, .search::placeholder {
   color: #a2aca6;
   opacity: 1;
 }
-.title:focus, .writing:focus, .save:focus-visible, .dates:focus-visible, .sidebar button:focus-visible, .calendar button:focus-visible {
+.title:focus, .writing:focus, .save:focus-visible, .dates:focus-visible, .sidebar button:focus-visible, .calendar button:focus-visible, .search:focus, .entry-list button:focus-visible {
   outline: 1px solid #bce0cb;
   outline-offset: 6px;
 }
@@ -153,7 +153,7 @@ h1 {
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
     gap: 16px;
-    margin: 12 0 48px;
+    margin: 12px 0 48px;
 }
 
 .month {
@@ -199,6 +199,45 @@ h1 {
 .days .today-date {
   outline: 1px solid #bce0cb;
   outline-offset: -1px;
+}
+.search {
+  width: 100%;
+  max-width: 480px;
+  padding: 12px;
+  border: 1px solid #303734;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  margin-bottom: 24px;
+}
+.entry-list button {
+  display: block;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  padding: 24px 0;
+  border-bottom: 1px solid #303734;
+  cursor: pointer;
+}
+
+.entry-date, .entry-preview, .entry-list strong {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.entry-list strong {
+  margin: 4px 0;
+  font-weight: 500;
+}
+
+.entry-list button:hover strong {
+  color: #bce0cb;
 }
 [hidden] {
   display: none;

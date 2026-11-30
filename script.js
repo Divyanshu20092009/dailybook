@@ -16,6 +16,11 @@ const days = document.querySelector('.days');
 const calendarNote = document.querySelector('.calendar-note');
 const previousButton = document.querySelector('.previous');
 const nextButton = document.querySelector('.next');
+const entriesView = document.querySelector('.entries-view');
+const entriesItem = document.querySelector('.entries-button').parentElement;
+const search = document.querySelector('.search');
+const entryList = document.querySelector('.entry-list');
+const entryNote = document.querySelector('.entry-note');
 
 const today = new Date();
 const dateKey = getDateKey(today);
@@ -69,7 +74,7 @@ function loadEntry(key = selectedDate) {
 function showDate() {
   date.textContent = new Date(selectedDate + 'T00:00:00').toLocaleDateString('en-US', {dateStyle: 'full'});
   heading.textContent = selectedDate === dateKey ? "Today's Journal" : 'Journal Entry';
-  showView(false);
+  showView('journal');
 }
 
 function updateWordCount() {
@@ -124,20 +129,23 @@ function changeDate(key) {
   return loadEntry(key);
 }
 
-function showView(isCalendar) {
-  header.hidden = isCalendar;
-  entry.hidden = isCalendar;
-  calendar.hidden = !isCalendar;
-  todayItem.classList.toggle('active', !isCalendar && selectedDate === dateKey);
-  calendarItem.classList.toggle('active', isCalendar);
+  function showView(view) {
+  header.hidden = view !== 'journal';
+  entry.hidden = view !== 'journal';
+  calendar.hidden = view !== 'calendar';
+  entriesView.hidden = view !== 'entries';
+  todayItem.classList.toggle('active', view === 'journal' && selectedDate === dateKey);
+  calendarItem.classList.toggle('active', view === 'calendar');
+  entriesItem.classList.toggle('active', view === 'entries');
   todayItem.ariaCurrent = todayItem.classList.contains('active') ? 'page' : null;
-  calendarItem.ariaCurrent = isCalendar ? 'page' : null;
+  calendarItem.ariaCurrent = view === 'calendar' ? 'page' : null;
+  entriesItem.ariaCurrent = view === 'entries' ? 'page' : null;
 }
 
 function showCalendar() {
   clearTimeout(saveTimer);
   if (changed && !saveEntry()) return;
-  showView(true);
+  showView('calendar');
    renderCalendar();
 }
 function renderCalendar() { 
@@ -175,6 +183,55 @@ function renderCalendar() {
   }
 }
 
+function showEntries() {
+  clearTimeout(saveTimer);
+  if (changed && !saveEntry()) return;
+  showView('entries');
+  renderEntries();
+}
+
+function renderEntries() {
+  entryList.replaceChildren();
+  entryNote.textContent = '';
+  try {
+    const entries = readEntries();
+    const query = search.value.trim().toLowerCase();
+    const dates = Object.keys(entries).sort().reverse();
+
+    for (const key of dates) {
+      const entry = entries[key];
+      if (!entry.title.toLowerCase().includes(query) && !entry.body.toLowerCase().includes(query)) continue;
+      const row = document.createElement('button');
+      row.type = 'button';
+
+      const dateLabel = document.createElement('span');
+      dateLabel.className = 'entry-date';
+      dateLabel.textContent = new Date(key + 'T00:00:00').toLocaleDateString('en-US', {dateStyle: 'long'});
+
+      const name = document.createElement('strong');
+      name.textContent = entry.title.trim() || 'Untitled entry';
+      row.append(dateLabel, name);
+      if (entry.body) {
+        const preview = document.createElement('span');
+        preview.className = 'entry-preview';
+        preview.textContent = entry.body;
+        row.append(preview);
+      }
+      row.setAttribute('aria-label', dateLabel.textContent + ': ' + name.textContent);
+row.addEventListener('click', () => {
+  if (!changeDate(key)) entryNote.textContent = saveStatus.textContent;
+});
+      entryList.append(row);
+    }
+
+    if (!dates.length) entryNote.textContent = 'No journal entries yet.';
+    else if (!entryList.children.length) entryNote.textContent = 'No matching entries.';
+  } catch {
+    entryNote.textContent = 'Saved entries unavailable.';
+  }
+}
+
+
 title.addEventListener('input', scheduleSave);
 writing.addEventListener('input', () => {
   updateWordCount();
@@ -183,9 +240,11 @@ writing.addEventListener('input', () => {
 saveButton.addEventListener('click', saveEntry);
 dateSelect.addEventListener('change', () => changeDate(dateSelect.value));
 todayItem.firstElementChild.addEventListener('click', () => {
-  if (!changeDate(dateKey)) showView(false);
+  if (!changeDate(dateKey)) showView('journal');
 });
 calendarItem.firstElementChild.addEventListener('click', showCalendar);
+entriesItem.firstElementChild.addEventListener('click', showEntries);
+search.addEventListener('input', renderEntries);
 previousButton.addEventListener('click', () => {
   calendarMonth.setMonth(calendarMonth.getMonth() - 1);
   renderCalendar();
