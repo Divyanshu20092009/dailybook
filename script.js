@@ -21,7 +21,14 @@ const entriesItem = document.querySelector('.entries-button').parentElement;
 const search = document.querySelector('.search');
 const entryList = document.querySelector('.entry-list');
 const entryNote = document.querySelector('.entry-note');
-
+const statsView = document.querySelector('.stats-view');
+const statsItem = document.querySelector('.stats-button').parentElement;
+const stats = document.querySelector('.stats');
+const statsNote = document.querySelector('.stats-note');
+const entryTotal = document.querySelector('.total-entries');
+const wordTotal = document.querySelector('.total-words');
+const currentStreak = document.querySelector('.current-streak');
+const longestStreak = document.querySelector('.longest-streak');
 const today = new Date();
 const dateKey = getDateKey(today);
 let calendarMonth = new Date(today.getFullYear(), today.getMonth(), 1);
@@ -77,10 +84,14 @@ function showDate() {
   showView('journal');
 }
 
+function countWords(text) {
+  text = text.trim();
+  return text ? text.split(/\s+/).length : 0;
+}
+
 function updateWordCount() {
-  const text = writing.value.trim();
-  const count = text ? text.split(/\s+/).length : 0;
-  wordCount.textContent = count + (count === 1 ? ' word' : ' words');
+  const count = countWords(writing.value);
+  wordCount.textContent = count + (count === 1 ? 'word' : 'words');
 }
 
 function saveEntry() {
@@ -120,9 +131,13 @@ function scheduleSave() {
   saveTimer = setTimeout(saveEntry, 900);
 }
 
-function changeDate(key) {
+function finishEditing() {
   clearTimeout(saveTimer);
-  if (changed && !saveEntry()) {
+  return !changed || saveEntry();
+}
+
+function changeDate(key) {
+  if (!finishEditing()) {
     dateSelect.value = selectedDate;
     return false;
   }
@@ -134,17 +149,19 @@ function changeDate(key) {
   entry.hidden = view !== 'journal';
   calendar.hidden = view !== 'calendar';
   entriesView.hidden = view !== 'entries';
+  statsView.hidden = view !== 'stats';
   todayItem.classList.toggle('active', view === 'journal' && selectedDate === dateKey);
   calendarItem.classList.toggle('active', view === 'calendar');
   entriesItem.classList.toggle('active', view === 'entries');
+  statsItem.ariaCurrent = view === 'stats' ? 'page' : null;
   todayItem.ariaCurrent = todayItem.classList.contains('active') ? 'page' : null;
   calendarItem.ariaCurrent = view === 'calendar' ? 'page' : null;
   entriesItem.ariaCurrent = view === 'entries' ? 'page' : null;
+  statsItem.classList.toggle('active', view === 'stats');
 }
 
 function showCalendar() {
-  clearTimeout(saveTimer);
-  if (changed && !saveEntry()) return;
+  if (!finishEditing()) return;
   showView('calendar');
    renderCalendar();
 }
@@ -184,8 +201,7 @@ function renderCalendar() {
 }
 
 function showEntries() {
-  clearTimeout(saveTimer);
-  if (changed && !saveEntry()) return;
+  if (!finishEditing()) return;
   showView('entries');
   renderEntries();
 }
@@ -231,6 +247,49 @@ row.addEventListener('click', () => {
   }
 }
 
+function showStats() {
+  if (!finishEditing()) return;
+  showView('stats');
+  renderStats();
+}
+
+function renderStats() {
+  stats.hidden = true;
+  statsNote.textContent = '';
+  try {
+    const entries = readEntries();
+    const dates = Object.keys(entries).sort();
+    let words = 0;
+    let streak = 0;
+    let longest = 0;
+    let lastDate = '';
+    for (const key of dates) {
+      const entry = entries[key];
+      const day = new Date(key + 'T00:00:00');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(key) || getDateKey(day) !== key) {
+        throw new Error('Invalid journal date');
+      }
+      words += countWords(entry.body);
+      if (key > dateKey || !(entry.title.trim() || entry.body.trim())) continue;
+      day.setDate(day.getDate() - 1 );
+      streak = lastDate === getDateKey(day) ? streak + 1 : 1;
+      longest = Math.max(longest, streak);
+      lastDate = key;
+    }
+    const yesterday = new Date(today);
+    yesterday.setDate(yesterday.getDate() - 1);
+    const current = lastDate === dateKey || lastDate === getDateKey(yesterday) ? streak : 0;
+    entryTotal.textContent = dates.length.toLocaleString();
+    wordTotal.textContent = words.toLocaleString();
+    currentStreak.textContent = current + (current === 1 ? 'day' : 'days');
+    longestStreak.textContent = longest + (longest === 1 ? ' day' : 'day');
+    stats.hidden = false;
+  } catch (error) {
+    console.error(error);
+    statsNote.textContent = 'saved statistics unavailable'; 
+  }
+}
+
 
 title.addEventListener('input', scheduleSave);
 writing.addEventListener('input', () => {
@@ -244,6 +303,7 @@ todayItem.firstElementChild.addEventListener('click', () => {
 });
 calendarItem.firstElementChild.addEventListener('click', showCalendar);
 entriesItem.firstElementChild.addEventListener('click', showEntries);
+statsItem.firstElementChild.addEventListener('click', showStats);
 search.addEventListener('input', renderEntries);
 previousButton.addEventListener('click', () => {
   calendarMonth.setMonth(calendarMonth.getMonth() - 1);

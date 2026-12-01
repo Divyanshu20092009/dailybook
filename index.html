@@ -16,7 +16,7 @@
         <li class="nav-item active" aria-current="page"><button class="today" type="button"><img src="assets/icons/today.png" alt="" width="20" height="20">Today</button></li>
         <li class="nav-item"><button class="calendar-button" type="button"><img src="assets/icons/calendar.png" alt="" width="20" height="20">Calendar</button></li>
         <li class="nav-item"><button class="entries-button" type="button"><img src="assets/icons/entries.png" alt="" width="20" height="20">Entries</button></li>
-        <li><img src="assets/icons/stats.png" alt="" width="20" height="20">Stats</li>
+        <li class="nav-item"><button class="stats-button" type="button"><img src="assets/icons/stats.png" alt="" width="20" height="20">Stats</button></li>
         <li><img src="assets/icons/backups.png" alt="" width="20" height="20">Backups</li>
         <li><img src="assets/icons/settings.png" alt="" width="20" height="20">Settings</li>
       </ul>
@@ -55,6 +55,16 @@
       <input class="search" type="search" aria-label="Search journals" placeholder="Search your journals...">
       <div class="entry-list"></div>
       <p class="entry-note" aria-live="polite"></p>
+    </section>
+    <section class="stats-view" aria-label="Statistics" hidden>
+      <h1>Statistics</h1>
+      <dl class="stats">
+        <div><dt>Total entries</dt><dd class="total-entries"></dd></div>
+        <div><dt>Total words</dt><dd class="total-words"></dd></div>
+        <div><dt>Current streak</dt><dd class="current-streak"></dd></div>
+        <div><dt>Longest streak</dt><dd class="longest-streak"></dd></div>
+      </dl>
+      <p class="stats-note" aria-live="polite"></p>
     </section>
   </main>
   <script src="script.js"></script>

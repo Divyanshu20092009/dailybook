@@ -72,7 +72,7 @@ main {
   flex-wrap: wrap;
   gap: 16px;
 }
-.date, .weekdays, .calendar-note, .entry-date, .entry-preview, .entry-note {
+.date, .weekdays, .calendar-note, .entry-date, .entry-preview, .entry-note, .stats dt, .stats-note {
   color: #a2aca6;
   font-size: 0.875rem;
 }
@@ -239,6 +239,21 @@ h1 {
 .entry-list button:hover strong {
   color: #bce0cb;
 }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+  margin: 0;
+}
+
+
+.stats dd {
+  margin: 8px 0 0;
+  font-size: 2rem;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+}
 [hidden] {
   display: none;
 }
@@ -255,5 +270,8 @@ h1 {
   }
   .month {
     font-size: 1.3rem;
+  }
+  .stats {
+    grid-template-columns: 1fr;
   }
 }
