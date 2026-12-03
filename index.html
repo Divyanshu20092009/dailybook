@@ -68,12 +68,13 @@
     </section>
     <section class="backups-view" aria-label="Backups" hidden>
       <h1>Backups</h1>
-      <h2>Export journals/h2>
+      <h2>Export journals</h2>
         <p>Download all your saved journals as a JSON file.</p>
         <button class="export-backup" type="button">Export backup</button>
         <h2 class="import-heading">Import journal</h2>
         <p>Restore journal from a backup file. Existing entries will be preserved.</p>
-        <button class="backup-file" type="file" accept=".json,application/json" hidden></button>
+        <button class="import-backup" type="button">Import backup</button>
+<input class="backup-file" type="file" accept=".json,application/json" hidden>
       <p class="backup-note" aria-live="polite"></p>
       <p>Backup files are not encrypted. Keep them somewhere safe</p>
     </section>
