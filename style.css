@@ -72,7 +72,7 @@ main {
   flex-wrap: wrap;
   gap: 16px;
 }
-.date, .weekdays, .calendar-note, .entry-date, .entry-preview, .entry-note, .stats dt, .stats-note {
+.date, .weekdays, .calendar-note, .entry-date, .entry-preview, .entry-note, .stats dt, .stats-note, .backups-view p {
   color: #a2aca6;
   font-size: 0.875rem;
 }
@@ -119,7 +119,7 @@ h1 {
   color: #a2aca6;
   opacity: 1;
 }
-.title:focus, .writing:focus, .save:focus-visible, .dates:focus-visible, .sidebar button:focus-visible, .calendar button:focus-visible, .search:focus, .entry-list button:focus-visible {
+.title:focus, .writing:focus, .save:focus-visible, .dates:focus-visible, .sidebar button:focus-visible, .calendar button:focus-visible, .search:focus, .entry-list button:focus-visible, .backups-view button:focus-visible  {
   outline: 1px solid #bce0cb;
   outline-offset: 6px;
 }
@@ -135,7 +135,7 @@ h1 {
 .save-status {
   margin-left: auto;
 }
-.save {
+.save, .backups-view button {
   padding: 8px 16px;
   border: 1px solid #303734;
   border-radius: 6px;
@@ -144,7 +144,7 @@ h1 {
   font: inherit;
   cursor: pointer;
 }
-.save:hover {
+.save:hover, .backups-view button:hover {
   background: #2a3b33;
 }
 
@@ -253,6 +253,22 @@ h1 {
   font-size: 2rem;
   overflow-wrap: anywhere;
   line-height: 1.2;
+}
+
+.backups-view h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.backups-view .import-heading {
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: 1px solid #303734;
+}
+.backups-view button:disabled {
+  opacity: 0.65;
+  cursor: wait;
 }
 [hidden] {
   display: none;

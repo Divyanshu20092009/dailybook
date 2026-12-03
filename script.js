@@ -29,6 +29,15 @@ const entryTotal = document.querySelector('.total-entries');
 const wordTotal = document.querySelector('.total-words');
 const currentStreak = document.querySelector('.current-streak');
 const longestStreak = document.querySelector('.longest-streak');
+const backupView = document.querySelector('.backups-view');
+const backupItem = document.querySelector('.backups-button').parentElement;
+const exportButton = document.querySelector('.export-backup');
+const importButton = document.querySelector('.import-backup');
+const backupFile = document.querySelector('.backup-file');
+const backupNote = document.querySelector('.backup-note');
+
+
+
 const today = new Date();
 const dateKey = getDateKey(today);
 let calendarMonth = new Date(today.getFullYear(), today.getMonth(), 1);
@@ -44,18 +53,26 @@ function getDateKey(date) {
   String(date.getDate()).padStart(2, '0');
 }
 
-function readEntries() {
-  const data = localStorage.getItem('daybook-entries');
-  const entries = data === null ? {} : JSON.parse(data);
+
+ function validateEntries(entries) {
   if (!entries || typeof entries !== 'object' || Array.isArray(entries)) {
     throw new Error('Invalid saved data');
   }
-  for (const entry of Object.values(entries)) {
-    if (!entry || typeof entry.title !== 'string' || typeof entry.body !== 'string') {
+  for (const [key, entry] of Object.entries(entries)) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(key) || getDateKey(new Date(key + 'T00:00:00')) !== key) {
+  throw new Error('Invalid journal date');
+}
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry) ||
+        typeof entry.title !== 'string' || typeof entry.body !== 'string') {
       throw new Error('Invalid saved entry');
     }
   }
   return entries;
+}
+
+function readEntries() {
+  const data = localStorage.getItem('daybook-entries');
+  return validateEntries(data === null ? {} : JSON.parse(data));
 }
 
 function loadEntry(key = selectedDate) {
@@ -91,7 +108,7 @@ function countWords(text) {
 
 function updateWordCount() {
   const count = countWords(writing.value);
-  wordCount.textContent = count + (count === 1 ? 'word' : 'words');
+  wordCount.textContent = count + (count === 1 ? ' word' : ' words');
 }
 
 function saveEntry() {
@@ -150,14 +167,18 @@ function changeDate(key) {
   calendar.hidden = view !== 'calendar';
   entriesView.hidden = view !== 'entries';
   statsView.hidden = view !== 'stats';
+  backupView.hidden = view !== 'backups';
+  if (backupView.hidden) backupFile.value = '';
   todayItem.classList.toggle('active', view === 'journal' && selectedDate === dateKey);
   calendarItem.classList.toggle('active', view === 'calendar');
   entriesItem.classList.toggle('active', view === 'entries');
   statsItem.ariaCurrent = view === 'stats' ? 'page' : null;
+  backupItem.ariaCurrent = view === 'backups' ? 'page' : null;
   todayItem.ariaCurrent = todayItem.classList.contains('active') ? 'page' : null;
   calendarItem.ariaCurrent = view === 'calendar' ? 'page' : null;
   entriesItem.ariaCurrent = view === 'entries' ? 'page' : null;
   statsItem.classList.toggle('active', view === 'stats');
+  backupItem.classList.toggle('active', view === 'backups');
 }
 
 function showCalendar() {
@@ -266,9 +287,6 @@ function renderStats() {
     for (const key of dates) {
       const entry = entries[key];
       const day = new Date(key + 'T00:00:00');
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(key) || getDateKey(day) !== key) {
-        throw new Error('Invalid journal date');
-      }
       words += countWords(entry.body);
       if (key > dateKey || !(entry.title.trim() || entry.body.trim())) continue;
       day.setDate(day.getDate() - 1 );
@@ -281,12 +299,80 @@ function renderStats() {
     const current = lastDate === dateKey || lastDate === getDateKey(yesterday) ? streak : 0;
     entryTotal.textContent = dates.length.toLocaleString();
     wordTotal.textContent = words.toLocaleString();
-    currentStreak.textContent = current + (current === 1 ? 'day' : 'days');
-    longestStreak.textContent = longest + (longest === 1 ? ' day' : 'day');
+    currentStreak.textContent = current + (current === 1 ? ' day' : ' days');
+    longestStreak.textContent = longest + (longest === 1 ? ' day' : ' days');
     stats.hidden = false;
   } catch (error) {
     console.error(error);
     statsNote.textContent = 'saved statistics unavailable'; 
+  }
+}
+
+function showBackups() {
+  if (!finishEditing()) return;
+  backupNote.textContent = '';
+  showView('backups');
+}
+
+function exportBackup() {
+  const link = document.createElement('a');
+  try {
+    const entries = readEntries();
+    const blob = new Blob([JSON.stringify(entries, null, 2)], {type: 'application/json'});
+    link.href = URL.createObjectURL(blob);
+    link.download = 'daybook-backup-' + dateKey + '.json';
+    document.body.append(link);
+    link.click();
+    backupNote.textContent = 'Backup download started.';
+  } catch {
+    backupNote.textContent = 'Could not export saved journals.';
+  } finally {
+    link.remove();
+    if (link.href) setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  }
+}
+
+async function importBackup() {
+  const file = backupFile.files[0];
+  if (!file || backupFile.disabled) return;
+  backupFile.disabled = true;
+  importButton.disabled = true;
+  backupNote.textContent = 'Reading backup...';
+  let error = 'Could not read backup.';
+  try {
+    const text = await file.text();
+    if (backupView.hidden || backupFile.files[0] !== file) return;
+    error = 'Invalid backup file.';
+    const imported = validateEntries(JSON.parse(text));
+    if (!finishEditing()) {
+      backupNote.textContent = 'Could not save current journal. Backup was not imported.';
+      return;
+    }
+    error = 'Saved journals unavailable.';
+    const entries = readEntries();
+    let added = 0;
+    let skipped = 0;
+    for (const key of Object.keys(imported)) {
+      if (Object.hasOwn(entries, key)) skipped++;
+      else {
+        entries[key] = imported[key];
+        added++;
+      }
+    }
+    if (added) {
+      error = 'Could not import backup. Existing journals were not changed.';
+      localStorage.setItem('daybook-entries', JSON.stringify(entries));
+      updateDates(entries);
+    }
+    if (!added && !skipped) backupNote.textContent = 'The backup contains no journal entries.';
+    else backupNote.textContent = 'Imported ' + added + (added === 1 ? ' entry.' : ' entries.') +
+      ' Skipped ' + skipped + (skipped === 1 ? ' existing date.' : ' existing dates.');
+  } catch {
+    if (!backupView.hidden && backupFile.files[0] === file) backupNote.textContent = error;
+  } finally {
+    backupFile.value = '';
+    backupFile.disabled = false;
+    importButton.disabled = false;
   }
 }
 
@@ -304,6 +390,10 @@ todayItem.firstElementChild.addEventListener('click', () => {
 calendarItem.firstElementChild.addEventListener('click', showCalendar);
 entriesItem.firstElementChild.addEventListener('click', showEntries);
 statsItem.firstElementChild.addEventListener('click', showStats);
+backupItem.firstElementChild.addEventListener('click', showBackups);
+exportButton.addEventListener('click', exportBackup);
+importButton.addEventListener('click', () => backupFile.click());
+backupFile.addEventListener('change', importBackup);
 search.addEventListener('input', renderEntries);
 previousButton.addEventListener('click', () => {
   calendarMonth.setMonth(calendarMonth.getMonth() - 1);

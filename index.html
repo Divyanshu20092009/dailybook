@@ -17,7 +17,7 @@
         <li class="nav-item"><button class="calendar-button" type="button"><img src="assets/icons/calendar.png" alt="" width="20" height="20">Calendar</button></li>
         <li class="nav-item"><button class="entries-button" type="button"><img src="assets/icons/entries.png" alt="" width="20" height="20">Entries</button></li>
         <li class="nav-item"><button class="stats-button" type="button"><img src="assets/icons/stats.png" alt="" width="20" height="20">Stats</button></li>
-        <li><img src="assets/icons/backups.png" alt="" width="20" height="20">Backups</li>
+        <li class="nav-item"><button class="backups-button" type="button"><img src="assets/icons/backups.png" alt="" width="20" height="20">Backups</button></li>
         <li><img src="assets/icons/settings.png" alt="" width="20" height="20">Settings</li>
       </ul>
     </nav>
@@ -65,6 +65,17 @@
         <div><dt>Longest streak</dt><dd class="longest-streak"></dd></div>
       </dl>
       <p class="stats-note" aria-live="polite"></p>
+    </section>
+    <section class="backups-view" aria-label="Backups" hidden>
+      <h1>Backups</h1>
+      <h2>Export journals/h2>
+        <p>Download all your saved journals as a JSON file.</p>
+        <button class="export-backup" type="button">Export backup</button>
+        <h2 class="import-heading">Import journal</h2>
+        <p>Restore journal from a backup file. Existing entries will be preserved.</p>
+        <button class="backup-file" type="file" accept=".json,application/json" hidden></button>
+      <p class="backup-note" aria-live="polite"></p>
+      <p>Backup files are not encrypted. Keep them somewhere safe</p>
     </section>
   </main>
   <script src="script.js"></script>
