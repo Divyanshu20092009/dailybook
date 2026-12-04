@@ -59,3 +59,6 @@ so simple and elegant .. with no server things...
 ## some behind the scene 
 <img width="432" height="70" alt="Screenshot 2026-12-01 151410" src="https://github.com/user-attachments/assets/7cdc08bb-43db-4acb-a659-dce47cea14ae" />
 
+
+<img width="923" height="451" alt="Screenshot 2026-12-04 143333" src="https://github.com/user-attachments/assets/acb08a40-7d0e-43c3-9278-85568cc4a3b9" />
+
