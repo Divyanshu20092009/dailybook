@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="dark-light">
   <meta name="description" content="DAYBOOK, your personal daily journaling space.">
   <title>DAYBOOK</title>
   <link rel="stylesheet" href="style.css">
@@ -18,7 +18,7 @@
         <li class="nav-item"><button class="entries-button" type="button"><img src="assets/icons/entries.png" alt="" width="20" height="20">Entries</button></li>
         <li class="nav-item"><button class="stats-button" type="button"><img src="assets/icons/stats.png" alt="" width="20" height="20">Stats</button></li>
         <li class="nav-item"><button class="backups-button" type="button"><img src="assets/icons/backups.png" alt="" width="20" height="20">Backups</button></li>
-        <li><img src="assets/icons/settings.png" alt="" width="20" height="20">Settings</li>
+        <li class="nav-item"><button class="settings-button" type="button"><img src="assets/icons/settings.png" alt="" width="20">Settings</button></li>
       </ul>
     </nav>
   </aside>
@@ -77,6 +77,17 @@
 <input class="backup-file" type="file" accept=".json,application/json" hidden>
       <p class="backup-note" aria-live="polite"></p>
       <p>Backup files are not encrypted. Keep them somewhere safe</p>
+    </section>
+    <section class="settings-view" aria-label="Settings" hidden>
+      <h1>Settings</h1>
+      <h2>Appearance</h2>
+      <p>Choose how DAYBOOK looks on this device.</p>
+      <label for="theme">Theme</label>
+      <select class="theme" id="theme">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+      </select>
+      <p class="settings-note" aria-live="polite"></p>
     </section>
   </main>
   <script src="script.js"></script>

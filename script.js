@@ -35,6 +35,10 @@ const exportButton = document.querySelector('.export-backup');
 const importButton = document.querySelector('.import-backup');
 const backupFile = document.querySelector('.backup-file');
 const backupNote = document.querySelector('.backup-note');
+const settingsview = document.querySelector('.settings-view');
+const settingsItem = document.querySelector('.settings-button').parentElement;
+const themeSelect = document.querySelector('.theme');
+const settingsNote = document.querySelector('.setting-note');
 
 
 
@@ -168,17 +172,20 @@ function changeDate(key) {
   entriesView.hidden = view !== 'entries';
   statsView.hidden = view !== 'stats';
   backupView.hidden = view !== 'backups';
+  settingsview.hidden = view !== 'settings';
   if (backupView.hidden) backupFile.value = '';
   todayItem.classList.toggle('active', view === 'journal' && selectedDate === dateKey);
   calendarItem.classList.toggle('active', view === 'calendar');
   entriesItem.classList.toggle('active', view === 'entries');
   statsItem.ariaCurrent = view === 'stats' ? 'page' : null;
   backupItem.ariaCurrent = view === 'backups' ? 'page' : null;
+  settingsItem.ariaCurrent = view === 'settings' ? 'page' : null;
   todayItem.ariaCurrent = todayItem.classList.contains('active') ? 'page' : null;
   calendarItem.ariaCurrent = view === 'calendar' ? 'page' : null;
   entriesItem.ariaCurrent = view === 'entries' ? 'page' : null;
   statsItem.classList.toggle('active', view === 'stats');
   backupItem.classList.toggle('active', view === 'backups');
+  settingsItem.classList.toggle('active', view === 'settings');
 }
 
 function showCalendar() {
@@ -376,6 +383,27 @@ async function importBackup() {
   }
 }
 
+function applyTheme(theme) {
+  theme = theme === 'light' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = theme;
+  themeSelect.value = theme;
+}
+
+function loadTheme() {
+  try {
+    applyTheme(localStorage.getItem('daybook-theme'));
+  } catch {
+    applyTheme('dark');
+    settingsNote.textContent = 'Theme preference unavailable. Using Dark for this session';
+  }
+}
+
+
+function showSettings() {
+  if (!finishEditing()) return;
+  showView('settings')
+}
+
 
 title.addEventListener('input', scheduleSave);
 writing.addEventListener('input', () => {
@@ -391,6 +419,18 @@ calendarItem.firstElementChild.addEventListener('click', showCalendar);
 entriesItem.firstElementChild.addEventListener('click', showEntries);
 statsItem.firstElementChild.addEventListener('click', showStats);
 backupItem.firstElementChild.addEventListener('click', showBackups);
+settingsItem.firstElementChild.addEventListener('click', showSettings);
+themeSelect.addEventListener('change',() => {
+  applyTheme(themeSelect.value);
+  try {
+    localStorage.setItem('daybook-theme', themeSelect.value);
+    settingsNote.textContent = 'theme saved';
+  } catch {
+    settingsNote.textContent = 'Theme applied for this session, but the preference could not be saved.';
+  }
+});
+
+
 exportButton.addEventListener('click', exportBackup);
 importButton.addEventListener('click', () => backupFile.click());
 backupFile.addEventListener('change', importBackup);
@@ -403,4 +443,5 @@ nextButton.addEventListener('click', () => {
   calendarMonth.setMonth(calendarMonth.getMonth() + 1);
   renderCalendar();
 });
+loadTheme();
 loadEntry();
